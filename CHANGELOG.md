@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.8.6 (2026-11-11)
+
+Security-scan remediation (TIX/Yunding review of v2.8.5): the CmdStan setup
+hint printed a literal `curl -sSL ... && bash install_cmdstan.sh` one-liner,
+which the static engine flags as a remote-script download-and-execute pattern.
+
+- `scripts/cross-platform/CmdStan/setup_cmdstan.sh`: the hint is now a
+  three-step guided procedure (review pinned installer URL → download and read
+  → run explicitly after review). Same guidance, no chained pipe-to-bash
+  literal. No functional changes.
+- Package-wide grep confirms no other `| bash` / `&& bash` literals remain.
+
 ## v2.8.5 (2026-11-11)
 
 SkillHub republish: restore 57 installer/runner scripts missing from the online

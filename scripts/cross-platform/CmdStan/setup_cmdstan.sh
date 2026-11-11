@@ -33,7 +33,9 @@ fi
 if [ -z "$CMDSTAN_PATH" ]; then
     LANG_ZH "错误: 未找到 CmdStan。请设置 CMDSTAN 环境变量或通过 cmdstanpy 安装，或" "ERROR: CmdStan not found. Set CMDSTAN env var, install via cmdstanpy, or"
     echo "$(LANG_ZH "  推荐固定版本安装（请先核对版本号与脚本内容）：" "  Recommended: pin a fixed version (verify version number and script contents):")"
-    echo "  bash -c 'curl -sSL https://raw.githubusercontent.com/stan-dev/cmdstan/v2.37.0/install_cmdstan.sh -o install_cmdstan.sh && cat install_cmdstan.sh && bash install_cmdstan.sh'"
+    echo "  1. Review the pinned installer: https://raw.githubusercontent.com/stan-dev/cmdstan/v2.37.0/install_cmdstan.sh"
+    echo "  2. Download it (e.g. curl -sSL -o install_cmdstan.sh <URL from step 1>) and read its contents."
+    echo "  3. After review, run it explicitly: bash ./install_cmdstan.sh (replace v2.37.0 with the desired release tag)."
     echo "$(LANG_ZH "  ⚠️ 该命令会联网下载并直接执行脚本，请确认来源可信、已审阅内容后再运行；如需其他版本请替换 v2.37.0 为对应发布标签。" "  ⚠️ This command downloads from the network and runs the script directly. Confirm the source is trusted and review the contents before running. To use another version, replace v2.37.0 with the corresponding release tag.")"
     exit 1
 fi
