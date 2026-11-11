@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.8.5 (2026-11-11)
+
+SkillHub republish: restore 57 installer/runner scripts missing from the online
+package. Root cause: the local pre-publish scrubber (`skill-publish/scripts/scrub_copy.py`)
+over-restricted its extension whitelist, deleting `.ps1` / `.sh` / `.example`
+files that SkillHub actually accepts. No functional code changes vs v2.8.4.
+
+- 29 `.ps1` (Windows installers/runners) + 28 `.sh` (cross-platform installers)
+  now correctly included in the SkillHub package.
+- Whitelist fix applied in `skill-publish` v1.9.4+; this version only bumps the
+  number (SkillHub forbids same-version republish) and repackages the same code.
+
 ## v2.8.4 (2026-10-14)
 
 Headless execution overhaul (no GUI popups by default) + Stata 19.5 MP integration.
