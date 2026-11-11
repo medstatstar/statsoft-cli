@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.8.7 (2026-11-11)
+
+SkillHub display-name fix: the SkillHub listing showed the bilingual
+displayName (`Statsoft-CLI / 统计软件接入助手`), violating the SkillHub
+naming convention (`中文名 (slug)`). Source frontmatter unchanged; the publish
+copy is localized via `skill-publish/scripts/localize_frontmatter.py`
+(displayName → `统计软件接入助手 (statsoft-cli)`, description → Chinese-only).
+No code changes vs v2.8.6.
+
 ## v2.8.6 (2026-11-11)
 
 Security-scan remediation (TIX/Yunding review of v2.8.5): the CmdStan setup
