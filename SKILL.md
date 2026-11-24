@@ -67,12 +67,12 @@ Full platform matrix in `references/platform-support.md`; extended config in `AD
 
 When gate 0 classifies a request as **Simple** (clear tool + action), route straight to the canonical per-tool entry script. These are the 6 primary entry points; the rest are auto-discovered from the platform matrix:
 
-- `scripts/windows-only/SPSS/setup_spss.ps1` — SPSS Statistics (Windows)
-- `scripts/windows-only/statsoft-r.ps1` — R CLI wrapper / data conversion (Windows)
-- `scripts/cross-platform/R/setup_r.sh` — R (cross-platform)
-- `scripts/cross-platform/Stata/setup_stata.sh` — Stata (cross-platform)
-- `scripts/windows-only/statsoft-sas.ps1` — SAS (Windows)
-- `scripts/cross-platform/SAS/setup_sas.sh` — SAS (cross-platform)
+- `scripts/wo-SPSS-setup_spss.ps1` — SPSS Statistics (Windows)
+- `scripts/statsoft-r.ps1` — R CLI wrapper / data conversion (Windows)
+- `scripts/cp-R-setup_r.sh` — R (cross-platform)
+- `scripts/cp-Stata-setup_stata.sh` — Stata (cross-platform)
+- `scripts/statsoft-sas.ps1` — SAS (Windows)
+- `scripts/cp-SAS-setup_sas.sh` — SAS (cross-platform)
 
 ## Clarification Gate (gate 0) — friendly menu policy
 
@@ -90,12 +90,12 @@ Classify the first message into one of three paths:
 
 ## Execution Workflow
 
-1. **Detect Platform** — cross-platform `source scripts/cross-platform/_platform-detect.sh` (sets `WB_OS` / `WB_ARCH`; Windows handled inside `.ps1` scripts, no source)
+1. **Detect Platform** — cross-platform `source scripts/_platform-detect.sh` (sets `WB_OS` / `WB_ARCH`; Windows handled inside `.ps1` scripts, no source)
 2. **Pre-scan Confirmation** (only when gate 0 classifies the request as **Complex**) — before a full scan, prompt and wait:
    - Prompt (English by default; auto-switched to Chinese on a `zh-*` locale): "⚠️ Auto-scan may take a while (~30s on Windows). If you have ≤3 packages, specify paths to skip. Your choice?" Options: A) Auto-scan  B) Specify paths
    - A → step 3; B → skip scan, go to step 4
 3. **System Scan** (only if A) — batch-detect installed software:
-   - Windows: `scripts/windows-only/scan/scan_all.ps1`; Mac/Linux: `scripts/cross-platform/scan/scan_all.sh`
+   - Windows: `scripts/wo-scan_all.ps1`; Mac/Linux: `scripts/cp-scan_all.sh`
    - Output JSON: `{"R":{"installed":true,"path":"...","version":"..."},...}`
    - **Batch scan** (`scan_all.*`): without explicit consent it is **skipped entirely** (prints a notice, exits 0, no JSON). With consent (set `STATSOFT_AUTO_WRITE` to `1` or `STATSOFT_CONFIRM` to `1` plus an interactive `y`) it returns the full `{path, version}` JSON. `STATSOFT_REVEAL` does **not** affect the batch scan.
    - **Per-software setup** (`setup_*.sh` / `setup_*.ps1`): reports `installed=true` with path / version **hidden by default**; `STATSOFT_REVEAL` set to `1` reveals them in the setup output — this is the only thing `REVEAL` controls.
@@ -116,7 +116,7 @@ All persistence and sensitive operations are **off by default** and require expl
 | `STATSOFT_VERIFY` set to `1` | Allow launching third-party binaries for version / verification | off |
 | `STATSOFT_CMDSTAN_RUN` set to `1` | Allow compiling & running user Stan models (untrusted native code) | off |
 
-All writes go through `scripts/common/write_config.py`: accepts only the canonical `config.json` under the skill root, and before writing takes a timestamped backup (`config.json.bak.yyyymmdd_hhmmss`) then atomic-replaces.
+All writes go through `scripts/write_config.py`: accepts only the canonical `config.json` under the skill root, and before writing takes a timestamped backup (`config.json.bak.yyyymmdd_hhmmss`) then atomic-replaces.
 
 ## Core Permissions
 
@@ -140,8 +140,7 @@ This skill performs high-risk operations; understand the risk levels before use:
 
 ## Known Issues & Pitfalls (SPSS, Windows)
 
-Two real failures reproduced when running SPSS on a host where the agent shell
-injects its own `PYTHONPATH` (e.g. WorkBuddy Bash injects
+Two real failures reproduced when running SPSS on a host where the agent shell injects its own `PYTHONPATH` (e.g. WorkBuddy Bash injects
 `PYTHONPATH=<app>/cli/vendor/shim` with a `sitecustomize.py` using Python 3.6+
 `os.fspath`). Recorded here so the agent never repeats them.
 
