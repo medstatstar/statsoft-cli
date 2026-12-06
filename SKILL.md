@@ -4,7 +4,7 @@ slug: statsoft-cli
 invocable: true
 displayName: Statsoft-CLI / 统计软件接入助手
 cn_name: 统计软件接入助手
-version: "2.9.1"
+version: "2.9.2"
 summary: "跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 40 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
 license: MIT
 description: "Cross-platform statistical software CLI integration for AI Agent; 40 packages (R/Stata/SAS/SPSS/Python/Bayesian/ML, etc.). Core value: bringing every statistical software tool into the AI Agent's automatic invocation scope, activating historical code assets, and plugging them directly into AI workflow automation. / 跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 40 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
@@ -45,11 +45,11 @@ Activates historical code assets locked in statistical software (syntax, scripts
 
 ## Core Functions
 
-Covers 40 statistical / data-science packages, auto-routed by platform; non-Windows auto-hides incompatible software:
+Complete list of all 40 supported statistical / data-science packages (23 + 1 + 11 + 5), auto-routed by platform; non-Windows auto-hides incompatible software:
 
 - **Cross-platform (Win / Mac / Linux, CLI)**: R, Stata, SAS, CmdStan, GenStat, Gretl, GNU Octave, H2O.ai, JAGS, Julia, KNIME, Mathematica, Matlab, OpenBUGS, Orange, OxMetrics, PSPP, Rattle, SHAZAM, Stat/Transfer, Tanagra, TSP, Weka
 - **Windows + limited cross-platform**: Mplus
-- **Windows-only CLI**: SPSS Statistics, EViews, JMP, LIMDEP, Microfit, NCSS, NLOGIT, Origin, Q(MRKS), SPSS Modeler, Statistica
+- **Windows-only CLI**: SPSS Statistics, EViews, JMP, LIMDEP, Microfit, NCSS, NLOGIT, Origin, Q (MRKS), SPSS Modeler, Statistica
 - **GUI-only detection + manual launch guide**: AMOS, GraphPad Prism, JASP, jamovi, Minitab (never drive batch via CLI; `mtb.exe /run` opens the Minitab GUI, not headless)
 
 Full platform matrix in `references/platform-support.md`; extended config in `ADDITIONAL_SOFTWARE.md`.

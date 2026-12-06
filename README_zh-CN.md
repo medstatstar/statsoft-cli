@@ -117,6 +117,17 @@ statsoft-cli 是一个**对话式技能**：你只需用自然语言指名「软
 
 工具按平台自动路由；非 Windows 自动隐藏不兼容软件。完整矩阵见[进阶参考](ADVANCED_zh-CN.md)。
 
+### 支持全部 40 款（按平台分类）
+
+| 类别 | 款数 | 软件 |
+|:---|:---:|:---|
+| 跨平台（Windows / macOS / Linux，命令行） | 23 | R、Stata、SAS、CmdStan、GenStat、Gretl、GNU Octave、H2O.ai、JAGS、Julia、KNIME、Mathematica、Matlab、OpenBUGS、Orange、OxMetrics、PSPP、Rattle、SHAZAM、Stat/Transfer、Tanagra、TSP、Weka |
+| Windows 为主、有限跨平台 | 1 | Mplus |
+| 仅 Windows（命令行） | 11 | SPSS Statistics、EViews、JMP、LIMDEP、Microfit、NCSS、NLOGIT、Origin、Q (MRKS)、SPSS Modeler、Statistica |
+| 仅 GUI（只检测并给出手动启动指引） | 5 | AMOS、GraphPad Prism、JASP、jamovi、Minitab |
+
+以上 40 款即技能的全部支持范围；其中 GUI-only 的五款不会被命令行无头驱动。
+
 ---
 
 ## 3. 首次使用常见问题
@@ -156,6 +167,6 @@ CLI 命令、完整平台支持矩阵、目录结构、激活边界与详细信�
 
 ---
 
-**版本**：v2.9.1 ｜ **许可证**：MIT ｜ **作者**：medstatstar, phoe-zip
+**版本**：v2.9.2 ｜ **许可证**：MIT ｜ **作者**：medstatstar, phoe-zip
 
 如有功能改进建议、Bug 报告或其他反馈，请直接联系作者：medstatstar@gmail.com（张文彤 / Wintone Zhang）。

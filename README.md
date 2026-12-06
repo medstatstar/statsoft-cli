@@ -117,6 +117,17 @@ Below are real conversational examples ordered from simple to advanced, each tag
 
 Tools are auto-routed by platform; non-Windows auto-hides incompatible software. The full matrix is in the [Advanced Reference](ADVANCED.md).
 
+### All 40 packages supported (by platform)
+
+| Category | Count | Software |
+|:---|:---:|:---|
+| Cross-platform (Windows / macOS / Linux, CLI) | 23 | R, Stata, SAS, CmdStan, GenStat, Gretl, GNU Octave, H2O.ai, JAGS, Julia, KNIME, Mathematica, Matlab, OpenBUGS, Orange, OxMetrics, PSPP, Rattle, SHAZAM, Stat/Transfer, Tanagra, TSP, Weka |
+| Windows + limited cross-platform | 1 | Mplus |
+| Windows-only (CLI) | 11 | SPSS Statistics, EViews, JMP, LIMDEP, Microfit, NCSS, NLOGIT, Origin, Q (MRKS), SPSS Modeler, Statistica |
+| GUI-only (detection + manual launch guide only) | 5 | AMOS, GraphPad Prism, JASP, jamovi, Minitab |
+
+These 40 tools are the complete supported set; the five GUI-only tools are never driven headlessly from the command line.
+
 ---
 
 ## 3. First-Time FAQ
@@ -156,6 +167,6 @@ CLI commands, the full platform-support matrix, project structure, activation bo
 
 ---
 
-**Version**: v2.9.1 | **License**: MIT | **Authors**: medstatstar, phoe-zip
+**Version**: v2.9.2 | **License**: MIT | **Authors**: medstatstar, phoe-zip
 
 For feature requests, bug reports, or other feedback, please contact the author directly at medstatstar@gmail.com (Wintone Zhang / 张文彤).

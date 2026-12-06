@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.9.2 (2026-12-06)
+
+- **Full 40-package list added to both READMEs (user request — serious omission fix)**: the READMEs previously claimed "40 packages" but never named them; users could not verify the claim. Added a `### All 40 packages supported (by platform)` section (`### 支持全部 40 款（按平台分类）` in Chinese) with a 4-row category table listing all 40 by name (23 cross-platform / 1 Mplus / 11 Windows-only / 5 GUI-only), Chinese as source of truth and English translated sentence-for-sentence. Verified the two README tables contain exactly the same 40-name set as SKILL.md's Core Functions list.
+- **SKILL.md list heading made explicit**: "Covers 40 ..." → "Complete list of all 40 supported statistical / data-science packages (23 + 1 + 11 + 5)", so readers recognize the four category lines as the authoritative full list rather than examples.
+- **Name format unified**: `Q(MRKS)` → `Q (MRKS)` in SKILL.md so the name matches README / platform-support / ADDITIONAL_SOFTWARE / completion-prompts / version-specifics.
+- spec_lint ERROR 0 / WARN 1 (F26 soft cap), self-check 59/59, LF clean.
+
 ## v2.9.1 (2026-12-06)
 
 - **GNU Octave added — the 40th supported package (user request)**: free,
