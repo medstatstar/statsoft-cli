@@ -1,5 +1,28 @@
 # Changelog
 
+## v2.9.1 (2026-12-06)
+
+- **GNU Octave added — the 40th supported package (user request)**: free,
+  open-source, cross-platform MATLAB-compatible numerical/statistical
+  environment. Added `scripts/cp-Octave-setup_octave.sh` (read-only detection
+  via PATH + common install paths on Win/Mac/Linux, privacy hiding, bilingual
+  output, install guide; CLI `octave-cli --no-gui --quiet --eval` is fully
+  headless). Documented in SKILL.md Core Functions, `references/platform-support.md`,
+  `ADDITIONAL_SOFTWARE.md` (TOC #36 + full entry), both READMEs' capability index,
+  and AGENTS.md. The verified count is now **40** (23 cross-platform + 1
+  Win+limited + 11 Windows-only + 5 GUI-only).
+- **Version/description consistency**: all "34+" / "34-tool" / "34 款" mentions
+  updated to 40 across SKILL.md (incl. summary/description), both READMEs,
+  AGENTS.md, and tests/bug-check-cases.md (CHANGELOG history left intact).
+- **Script-quality fix found during implementation**: the new script's `LANG_ZH`
+  calls initially copied a defect from `cp-Matlab-setup_matlab.sh` — Chinese
+  argument carried less information than its English counterpart (e.g. "平台"
+  vs "Platform: win (x64)"). Fixed in the new script; the same latent defect in
+  `cp-Matlab-setup_matlab.sh` is noted here for a later cleanup pass (not changed
+  in this release to keep the diff focused).
+- Verification: `bash -n` + live run of the new script (both locales), self-check
+  58/58, spec_lint ERROR 0 / WARN 1, software count = 40.
+
 ## v2.9.0 (2026-12-06)
 
 Version bump following the full pre-release audit; no new features. All v2.8.8

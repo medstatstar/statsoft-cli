@@ -8,7 +8,7 @@
 
 > **Cross-platform statistical software CLI integration for your AI Agent**
 >
-> You don't need to learn each tool's CLI — just tell the assistant which statistical software you want to use in plain language, and it detects, configures, and runs them inside your AI workflow. Covers 34+ packages (R, Stata, SAS, SPSS, Python, Bayesian, ML…), bilingual (Chinese / English). By default it only **detects** — it never writes config or runs anything risky without your explicit go-ahead.
+> You don't need to learn each tool's CLI — just tell the assistant which statistical software you want to use in plain language, and it detects, configures, and runs them inside your AI workflow. Covers 40 packages (R, Stata, SAS, SPSS, Python, Bayesian, ML…), bilingual (Chinese / English). By default it only **detects** — it never writes config or runs anything risky without your explicit go-ahead.
 
 ---
 
@@ -103,12 +103,12 @@ Below are real conversational examples ordered from simple to advanced, each tag
 
 ---
 
-## 2. What You Can Do — 34+ Packages
+## 2. What You Can Do — 40 Packages
 
 | What you can do | Typical scenario | Try saying in chat |
 |:---|:---|:---|
 | Scan your disk & auto-configure | Find all installed statistics tools in one pass and set them up | "Scan my computer for statistics software and set it all up" |
-| Configure & detect a tool | R / SPSS / Stata / SAS / Minitab / Mplus / CmdStan … | "Set up R" / "Connect SPSS 26" / "Set up Minitab" |
+| Configure & detect a tool | R / SPSS / Stata / SAS / Minitab / Mplus / CmdStan / GNU Octave … | "Set up R" / "Connect SPSS 26" / "Set up GNU Octave" |
 | Run syntax / scripts | `.sps` / `.do` / `.sas` / `.R` via the tool's engine | "Run my Stata do-file in batch" |
 | Convert data formats | Stat/Transfer migrates SAS ↔ SPSS ↔ Stata ↔ Excel | "Convert data.sav to data.dta" |
 | Multi-software mix | R modeling + SPSS descriptive + Stata prep in one session | "Use R for modeling and SPSS for descriptives" |
@@ -156,6 +156,6 @@ CLI commands, the full platform-support matrix, project structure, activation bo
 
 ---
 
-**Version**: v2.9.0 | **License**: MIT | **Authors**: medstatstar, phoe-zip
+**Version**: v2.9.1 | **License**: MIT | **Authors**: medstatstar, phoe-zip
 
 For feature requests, bug reports, or other feedback, please contact the author directly at medstatstar@gmail.com (Wintone Zhang / 张文彤).

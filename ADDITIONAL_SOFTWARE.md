@@ -42,6 +42,7 @@ This file contains configuration information for additional statistical software
 33. [TSP](#tsp)
 34. [Weka](#weka)
 35. [jamovi](#jamovi)
+36. [GNU Octave](#gnu-octave)
 
 ---
 
@@ -1083,5 +1084,28 @@ jamovi is an open-source statistical analysis software with a spreadsheet-style 
 
 - ⚠️⚠️⚠️ jamovi requires GUI, cannot fully avoid splash screen
 - 💡 Open-source, user-friendly, suitable for academic research and teaching
+
+---
+
+## GNU Octave
+
+### Introduction
+
+GNU Octave is a free, open-source, cross-platform numerical computing language largely compatible with MATLAB. Its CLI (`octave-cli`) is fully headless — no splash screen, no GUI — making it a natural complement to Matlab for batch statistical/numerical work.
+
+### Platform Support
+
+| Platform | Supported | CLI Support | Splash Screen |
+|----------|-----------|-------------|---------------|
+| Windows | ✅ | ✅ (`octave-cli.exe`) | ❌ |
+| macOS | ✅ | ✅ (`octave-cli`) | ❌ |
+| Linux | ✅ | ✅ (`octave-cli`) | ❌ |
+
+### Configuration Completion Notes
+
+- ✅ Pure CLI, completely GUI-free, no splash screen; MATLAB-compatible syntax
+- 💡 Detection script: `scripts/cp-Octave-setup_octave.sh` (read-only by default; paths/versions hidden unless `STATSOFT_REVEAL=1`)
+- 💡 Batch invocation: `octave-cli --no-gui --quiet --eval "run('script.m')"`
+- 💡 Free and open source — no license server required
 
 ---

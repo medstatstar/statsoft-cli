@@ -4,10 +4,10 @@ slug: statsoft-cli
 invocable: true
 displayName: Statsoft-CLI / 统计软件接入助手
 cn_name: 统计软件接入助手
-version: "2.9.0"
-summary: "跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
+version: "2.9.1"
+summary: "跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 40 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
 license: MIT
-description: "Cross-platform statistical software CLI integration for AI Agent; 34+ packages (R/Stata/SAS/SPSS/Python/Bayesian/ML, etc.). Core value: bringing every statistical software tool into the AI Agent's automatic invocation scope, activating historical code assets, and plugging them directly into AI workflow automation. / 跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
+description: "Cross-platform statistical software CLI integration for AI Agent; 40 packages (R/Stata/SAS/SPSS/Python/Bayesian/ML, etc.). Core value: bringing every statistical software tool into the AI Agent's automatic invocation scope, activating historical code assets, and plugging them directly into AI workflow automation. / 跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 40 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
 triggers: ["SPSS", "SPSS Statistics", "Stata", "SAS", "statsoft-cli", "connect statistical software", "连接统计软件", "统计软件", "R命令行"]
 required_commands: [python, bash, powershell]
 metadata:
@@ -45,9 +45,9 @@ Activates historical code assets locked in statistical software (syntax, scripts
 
 ## Core Functions
 
-Covers 34+ statistical / data-science packages, auto-routed by platform; non-Windows auto-hides incompatible software:
+Covers 40 statistical / data-science packages, auto-routed by platform; non-Windows auto-hides incompatible software:
 
-- **Cross-platform (Win / Mac / Linux, CLI)**: R, Stata, SAS, CmdStan, GenStat, Gretl, H2O.ai, JAGS, Julia, KNIME, Mathematica, Matlab, OpenBUGS, Orange, OxMetrics, PSPP, Rattle, SHAZAM, Stat/Transfer, Tanagra, TSP, Weka
+- **Cross-platform (Win / Mac / Linux, CLI)**: R, Stata, SAS, CmdStan, GenStat, Gretl, GNU Octave, H2O.ai, JAGS, Julia, KNIME, Mathematica, Matlab, OpenBUGS, Orange, OxMetrics, PSPP, Rattle, SHAZAM, Stat/Transfer, Tanagra, TSP, Weka
 - **Windows + limited cross-platform**: Mplus
 - **Windows-only CLI**: SPSS Statistics, EViews, JMP, LIMDEP, Microfit, NCSS, NLOGIT, Origin, Q(MRKS), SPSS Modeler, Statistica
 - **GUI-only detection + manual launch guide**: AMOS, GraphPad Prism, JASP, jamovi, Minitab (never drive batch via CLI; `mtb.exe /run` opens the Minitab GUI, not headless)
@@ -75,7 +75,7 @@ Classify the first message into one of three paths:
 
 - **Simple** — specific, single-intent, answerable directly (e.g. "Connect SPSS 26", "Scan my disk and auto-configure", "Set up R"). → Detect / act in one pass. **Do NOT pop the scan or config menu.** If the tool and target are clear, route straight to detection / configuration (detect-only by default) and report; optionally offer a deeper step ("want me to also scan for the rest?") rather than demanding a choice.
 - **Complex** — multi-decision or "set up everything / I'm not sure what's installed" (Example 7 in the README). → Present the **routing menu** (auto-scan vs specify-paths) and confirm step by step. Only open the full menu when step-by-step confirmation genuinely helps.
-- **Vague** — need unclear / user undecided ("I want to use statistical software but don't know where to start"). → Enter **grill-me clarify mode**: ask 1–3 conclusion-changing questions per round (which tools are installed? what do you want to do — run old scripts / convert data / build new analysis? headless or GUI?), branch-by-branch, until the right tool is locked — never dump the 34-tool list or pick for the user.
+- **Vague** — need unclear / user undecided ("I want to use statistical software but don't know where to start"). → Enter **grill-me clarify mode**: ask 1–3 conclusion-changing questions per round (which tools are installed? what do you want to do — run old scripts / convert data / build new analysis? headless or GUI?), branch-by-branch, until the right tool is locked — never dump the 40-tool list or pick for the user.
 
 **Default to the friendliest path**: when in doubt between simple and complex, give a short direct detection + an optional deeper-menu offer instead of forcing a menu. When the user's first message already names a clear target (a specific tool + action), **skip the menu entirely** and go straight to detection / configuration.
 
