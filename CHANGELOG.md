@@ -27,6 +27,14 @@ feature removed; all changes are security / consistency fixes.
   READMEs updated sentence-for-sentence (Chinese is the source of truth).
   Illustrative examples only — no behavior change. spec_lint ERROR 0 / WARN 1,
   self-check 58/58.
+- **Description/summary updated (user request)**: the summary now states the
+  core value explicitly — bringing every statistical software tool into the
+  AI Agent's automatic invocation scope, activating historical code assets,
+  and plugging them directly into AI workflow automation. `summary` frontmatter
+  set to the user's exact Chinese text; `description` (EN / ZH) synced to the
+  same wording so the WorkBuddy ZIP's four display fields (summary, description,
+  description_zh, description_en — all derived from `description`) stay
+  consistent. spec_lint ERROR 0 / WARN 1, self-check 58/58.
 
 - **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
   through `cmd.exe /c`. The old command-line assembly left a command-injection
