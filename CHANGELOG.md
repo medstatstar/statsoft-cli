@@ -35,6 +35,12 @@ feature removed; all changes are security / consistency fixes.
   same wording so the WorkBuddy ZIP's four display fields (summary, description,
   description_zh, description_en — all derived from `description`) stay
   consistent. spec_lint ERROR 0 / WARN 1, self-check 58/58.
+- **Frontmatter compaction**: `triggers` converted from a 10-line block list to
+  a one-line inline YAML sequence, keeping all 9 triggers as separate,
+  independently matchable strings (verified with PyYAML: PARSED OK, count 9).
+  Avoids the "two quoted strings joined by a bare `/`" form, which is invalid
+  YAML (`ParserError`) and would break publishing. 9 fewer lines; no semantic
+  change. spec_lint ERROR 0 / WARN 1, self-check 58/58.
 
 - **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
   through `cmd.exe /c`. The old command-line assembly left a command-injection
