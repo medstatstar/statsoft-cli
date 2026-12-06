@@ -41,6 +41,10 @@ feature removed; all changes are security / consistency fixes.
   Avoids the "two quoted strings joined by a bare `/`" form, which is invalid
   YAML (`ParserError`) and would break publishing. 9 fewer lines; no semantic
   change. spec_lint ERROR 0 / WARN 1, self-check 58/58.
+- **Triggers reordered to ct-base §3.3**: English-first with the matching
+  Chinese term adjacent (`connect statistical software` ↔ `连接统计软件`);
+  6 English terms lead, 3 Chinese follow. Aligns with the newly codified
+  §3.3 rule (ct-base F55). spec_lint ERROR 0 / WARN 1, self-check 58/58.
 
 - **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
   through `cmd.exe /c`. The old command-line assembly left a command-injection
