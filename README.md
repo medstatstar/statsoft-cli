@@ -16,34 +16,79 @@
 
 statsoft-cli is a **conversational skill**: you simply name the tool and the action in natural language — no commands to memorize. As a WorkBuddy skill it **auto-loads with no extra installation**.
 
-> **Quick start:** just name a tool and an action — *"Connect SPSS 26"*, *"Convert data.sav to data.dta"* — and the assistant detects, configures, and (with your OK) runs it. **It will not push you into a long menu:** a clear request acts immediately; a routing menu only appears when you're undecided (see Examples 4–5).
+> **Quick start:** just name a tool and an action — *"scan what statistics software I have"*, *"set up R for me"*, *"convert data.sav to data.dta"* — and the assistant detects, configures, and (with your OK) runs it. **It will not push you into a long menu:** a clear request acts immediately; a routing menu only appears when you're undecided (see Examples 8–9).
 
-Below are real conversational examples ordered from simple to advanced. Each shows **"You say"** and a sketch of **"The assistant replies"**, plus how to actually trigger the real action.
+Below are real conversational examples ordered from simple to advanced, each tagged by difficulty (low / medium / high). Each shows **"You say"** and a sketch of **"The assistant replies"**, plus how to actually trigger the real action.
 
-### Example 1 · Connect a single tool (most common)
+### Example 1 · Scan your disk and auto-configure (medium)
+**You say:**
+> Scan my computer for installed statistics software and set it all up automatically
+
+**Assistant replies (sketch):**
+> Scanning your machine (about 30s)… Found R, SPSS Statistics, Stata MP, SAS — 4 tools.
+> By default I report only "installed / not" to protect your privacy; I can expand to show each install path and version if you want.
+> This is detection only — I have not written any config. To save these 4 tools, say "save the config".
+
+**📌 No menu forced (simple path):** you already named the action ("scan + auto-configure"), so the assistant **acts directly** without a routing menu. It only asks when you are undecided on the method (see Example 8).
+
+**📌 Trigger the real action:** scanning is read-only and changes nothing; say **"save the config"** / **"yes, write it"** to persist (with an automatic backup first).
+
+### Example 2 · Set up R (low)
+**You say:**
+> Set up R for me
+
+**Assistant replies (sketch):**
+> Found R: located its command-line executable and confirmed it works.
+> This is detection only — say "save the config" to record it.
+
+**📌 Trigger the real action:** say "save the config" to persist; afterwards you can say "run my script with R" (execution asks for confirmation again).
+
+### Example 3 · Set up SPSS (low)
 **You say:**
 > Connect SPSS 26
 
 **Assistant replies (sketch):**
 > Scanning for SPSS Statistics… Found it at `C:\Program Files\IBM\SPSS\Statistics\26\stats.exe` (v26).
-> Detected only — I did not change config.json. To save this, say "save it" or set `STATSOFT_AUTO_WRITE` to `1`.
+> Detected only — I did not change the config. To save this, say "save the config".
 
-**📌 No menu forced (simple path):** because this is a *simple* request (a named tool + action), the assistant detects and reports directly — no scan/routing menu pops up (see the Clarification Gate in SKILL.md).
+**📌 Note:** SPSS is Windows-only; on a non-Windows system the assistant hides it automatically instead of reporting an unusable path.
 
-**📌 Trigger the real action:** By default only detection runs (fail-closed). To persist the result, say **"save the config"** / **"yes, write it"** at the prompt, or set `STATSOFT_AUTO_WRITE` to `1`. Execution of syntax / binaries also needs explicit confirmation.
+### Example 4 · Set up Minitab (low · GUI-only)
+**You say:**
+> Set up Minitab for me
 
-### Example 2 · Run a syntax / convert data
+**Assistant replies (sketch):**
+> Found Minitab: `C:\Program Files\Minitab\Minitab.exe`.
+> Note: Minitab is **GUI-only** — I can detect it and give you a manual launch guide, but I will not drive it "headless" from the command line (that would only pop up the GUI window).
+> To save the detected location, say "save the config".
+
+**📌 Note:** GUI-only software (AMOS, GraphPad, JASP, jamovi, Minitab) gets **detection + a manual launch guide** only, never a fake headless execution.
+
+### Example 5 · Run a syntax / convert data (medium)
 **You say:**
 > Convert data.sav to data.dta
 
 **Assistant replies (sketch):**
 > I'll use Stat/Transfer for that. Here is the planned command (dry-run shown). Confirm and I'll run it.
 
-### Example 3 · Multi-software workflow
+### Example 6 · Multi-software workflow (medium-high)
 **You say:**
 > In one session, use R for modeling and SPSS for descriptive stats
 
-### Example 4 · Not sure what's installed (Complex menu)
+**Assistant replies (sketch):**
+> Confirmed your R and SPSS are both available. I'll run SPSS descriptives first, then R modeling in the same session, asking for your confirmation before each execution.
+> (The assistant orders the steps by dependency and shows a dry-run before each one.)
+
+### Example 7 · Reuse historical code assets (high)
+**You say:**
+> I have a batch of old SPSS syntax and SAS macros I want to bring into my current AI workflow
+
+**Assistant replies (sketch):**
+> Sure. Two things to confirm first: should these run headless in batch, and what output format do you need?
+> I'll trial-run a sample with the matching engine to confirm arguments and output paths, then wire it into the workflow.
+> (The assistant confirms each item and gives an executable batch plan — detection throughout, actual execution needs your OK.)
+
+### Example 8 · Not sure what's installed (Complex menu)
 **You say:**
 > Set up my statistics tools, but I'm not sure which are installed or which versions I have
 
@@ -59,7 +104,7 @@ Below are real conversational examples ordered from simple to advanced. Each sho
 
 **📌 Note:** When you name the goal but are undecided on *method* (scan vs manual paths), the assistant **pops a routing menu** to confirm step by step — instead of deciding for you or dumping a huge list.
 
-### Example 5 · Vague request (grill-me)
+### Example 9 · Vague request (grill-me)
 **You say:**
 > I want to use statistical software but don't really know where to start
 
@@ -81,7 +126,8 @@ Below are real conversational examples ordered from simple to advanced. Each sho
 
 | What you can do | Typical scenario | Try saying in chat |
 |:---|:---|:---|
-| Configure & detect a tool | SPSS / R / Stata / SAS / Mplus / CmdStan … | "Connect SPSS 26" |
+| Scan your disk & auto-configure | Find all installed statistics tools in one pass and set them up | "Scan my computer for statistics software and set it all up" |
+| Configure & detect a tool | R / SPSS / Stata / SAS / Minitab / Mplus / CmdStan … | "Set up R" / "Connect SPSS 26" / "Set up Minitab" |
 | Run syntax / scripts | `.sps` / `.do` / `.sas` / `.R` via the tool's engine | "Run my Stata do-file in batch" |
 | Convert data formats | Stat/Transfer migrates SAS ↔ SPSS ↔ Stata ↔ Excel | "Convert data.sav to data.dta" |
 | Multi-software mix | R modeling + SPSS descriptive + Stata prep in one session | "Use R for modeling and SPSS for descriptives" |
