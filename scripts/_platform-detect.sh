@@ -76,17 +76,18 @@ get_stata_default_path() {
     esac
 }
 
-# Get default SAS paths per platform
+# Get default SAS root paths per platform (version-agnostic).
+# For actual discovery use scripts/_sas_discover.py — it scans all version dirs.
 get_sas_default_path() {
     case "$WB_OS" in
         windows)
-            echo "C:/Program Files/SASFoundation/9.4"
+            echo "C:/SASHome/SASFoundation"
             ;;
         mac)
-            echo "/Applications/SASFoundation/9.4"
+            echo "/Applications/SASFoundation"
             ;;
         linux)
-            echo "/opt/SASFoundation/9.4/sas"
+            echo "/opt/SASFoundation"
             ;;
     esac
 }

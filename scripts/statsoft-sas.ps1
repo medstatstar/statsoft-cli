@@ -108,11 +108,30 @@ if (-not (Test-Path $configPath)) {
     exit 1
 }
 
+# Shared discovery: config path wins; if stale/missing, fall back to dynamic
+# discovery across versions, drives, registry and env vars (no SAS execution).
+. (Join-Path $PSScriptRoot "wo-SAS-discover.ps1")
 $config = Get-Content $configPath | ConvertFrom-Json
-$sasPath = $config.SAS.Path
+$configuredPath = if ($config.SAS) { $config.SAS.Path } else { $null }
 
-if (-not (Test-Path $sasPath)) {
-    Write-Error "$(if ($script:isZH) { 'SAS 可执行文件不存在' } else { 'SAS executable not found' }): $sasPath"
+$sasPath = $null
+# Resolve config path through the discovery engine even when it exists: the
+# configured value may be an install DIRECTORY (documented as supported), which
+# must be mapped to sas.exe before execution.
+$discovered = Find-SasInstall -ConfigPath $configPath
+if ($discovered.Found -and $discovered.Best) {
+    $sasPath = $discovered.Best.Path
+    $configuredValid = $configuredPath -and (Test-Path $configuredPath -PathType Leaf)
+    if (-not $configuredValid -or ($configuredPath -ne $sasPath)) {
+        Write-Lang "SAS 路径已解析: $sasPath (版本 $($discovered.Best.Version)，来源 $($discovered.Best.Source))" "SAS path resolved: $sasPath (version $($discovered.Best.Version), source $($discovered.Best.Source))" -Color Yellow
+    }
+} elseif ($configuredPath -and (Test-Path $configuredPath -PathType Leaf)) {
+    # Engine unavailable (no usable Python): use the configured file directly.
+    $sasPath = $configuredPath
+}
+
+if (-not $sasPath -or -not (Test-Path $sasPath)) {
+    Write-Error "$(if ($script:isZH) { 'SAS 可执行文件不存在（config 路径及自动发现均未找到）' } else { 'SAS executable not found (config path and auto-discovery both failed)' }): $configuredPath"
     exit 1
 }
 

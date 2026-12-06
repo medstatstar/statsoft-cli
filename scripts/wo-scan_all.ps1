@@ -254,13 +254,29 @@ if (Want "Stata") {
     Add-RResult "Stata" $foundStata $foundStata.Path $foundStata.Version
 }
 
-# SAS (SAS Foundation)
+# SAS (SAS Foundation) — shared discovery engine: config > env > registry >
+# version-agnostic drive scan > PATH. Handles any SAS version / install layout.
 if (Want "SAS") {
-    $regSas = Get-NsisSoftware "SAS Foundation"
-    $regSas2 = Get-NsisSoftwareWow64 "SAS Foundation"
-    $foundSas = $regSas
-    if (-not $foundSas) { $foundSas = $regSas2 }
-    Add-RResult "SAS" $foundSas $foundSas.Path $foundSas.Version
+    . (Join-Path $PSScriptRoot "wo-SAS-discover.ps1")
+    $sasCfg = Join-Path $PSScriptRoot "config.json"
+    if (-not (Test-Path $sasCfg)) { $sasCfg = Join-Path $PSScriptRoot "..\config.json" }
+    $sasInfo = Find-SasInstall -ConfigPath $sasCfg
+    if ($sasInfo.Found -and $sasInfo.Best) {
+        Add-RResult "SAS" $true $sasInfo.Best.Path $sasInfo.Best.Version
+    } else {
+        # Fallback if the Python engine is unavailable: legacy registry probe.
+        $regSas = Get-NsisSoftware "SAS Foundation"
+        $regSas2 = Get-NsisSoftwareWow64 "SAS Foundation"
+        $foundSas = if ($regSas) { $regSas } else { $regSas2 }
+        if (-not $foundSas) {
+            $foundSas = Detect-ByPaths "SAS" @(
+                "C:\SASHome\SASFoundation\9.4\sas.exe",
+                "C:\Program Files\SASFoundation\9.4\sas.exe",
+                "D:\SASFoundation\9.4\sas.exe"
+            )
+        }
+        Add-RResult "SAS" $foundSas $foundSas.Path $foundSas.Version
+    }
 }
 
 # Matlab

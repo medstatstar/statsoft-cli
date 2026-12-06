@@ -293,6 +293,10 @@ log close
 
 ## SAS
 
+Paths below are illustrative. The skill auto-discovers any SAS version/install
+layout via `scripts/_sas_discover.py` (config → env → registry → drive scan → PATH);
+`statsoft-sas.ps1 run` reuses that discovery when the configured path is stale.
+
 ### Basic batch
 
 ```bash

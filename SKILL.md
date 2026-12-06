@@ -1,9 +1,10 @@
 ---
 name: statsoft-cli
 slug: statsoft-cli
+invocable: true
 displayName: Statsoft-CLI / 统计软件接入助手
 cn_name: 统计软件接入助手
-version: "2.8.7"
+version: "2.8.8"
 summary: "跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等），双语。核心价值：激活历史代码资产，用于 AI 工作流自动化。"
 license: MIT
 description: "Cross-platform statistical software CLI integration for AI Agent; 34+ packages (R/Stata/SAS/SPSS/Python/Bayesian/ML, etc.), bilingual. Core value: activating historical code assets for AI workflow automation. / 跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等），双语。核心价值：激活历史代码资产，用于 AI 工作流自动化。"
@@ -23,7 +24,6 @@ metadata:
     "openclaw": { "emoji": "🛠️", "icon": "assets/icon.svg" },
     "authors": ["medstatstar", "phoe-zip"],
     "contributors": ["medstatstar", "phoe-zip"],
-    "version": "2.8.4",
     "license": "MIT",
     "tags": ["Statistical Software", "CLI", "R", "SPSS", "Stata", "SAS", "Bayesian", "Machine Learning", "Econometrics", "SEM", "Data Mining"],
     "homepage": "https://github.com/medstatstar/statsoft-cli",
@@ -73,6 +73,8 @@ When gate 0 classifies a request as **Simple** (clear tool + action), route stra
 - `scripts/cp-Stata-setup_stata.sh` — Stata (cross-platform)
 - `scripts/statsoft-sas.ps1` — SAS (Windows)
 - `scripts/cp-SAS-setup_sas.sh` — SAS (cross-platform)
+
+SAS discovery is shared through `scripts/_sas_discover.py` (read-only engine, no binary execution) with a PowerShell wrapper `scripts/wo-SAS-discover.ps1`. It resolves SAS installations from explicit paths, `config.json`, environment variables, the Windows registry, a version-agnostic filesystem scan, and `PATH` (in that priority order), reporting all side-by-side versions plus a `best` pick. The wrappers call the engine rather than hard-coding a single install path.
 
 ## Clarification Gate (gate 0) — friendly menu policy
 

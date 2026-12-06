@@ -8,15 +8,22 @@
 # binaries, so they are unaffected; this is used only by the execution
 # wrappers (statsoft-*.ps1) and by the cross-platform verify steps.
 #
-# Why cmd.exe /c (and not Start-Process)
-# --------------------------------------
-# Start-Process (and the Env: provider) build a case-SENSITIVE dictionary of the
-# current process environment and throw "已添加项。字典中的关键字" when the
-# environment contains the same variable name in two cases (e.g. HTTPS_PROXY and
-# https_proxy) — which some host shells inject. That crash prevented the child
-# from ever launching. cmd.exe inherits the native Windows environment block
-# (which tolerates such case variants) and performs > / 2> redirection natively,
-# so routing through `cmd /c` sidesteps the bug entirely.
+# Why the target executable is launched DIRECTLY (not via cmd.exe /c)
+# -------------------------------------------------------------------
+# An earlier revision built one command line and handed it to `cmd.exe /c`.
+# That exposed a command-injection surface: any argument (e.g. a batch data
+# filename) containing cmd metacharacters & | ^ < > ( ) ! % or " could be
+# re-interpreted by the shell instead of passed through as data. The ClawHub
+# security audit flagged exactly this ("Arbitrary command execution through
+# unescaped StatTransfer batch filenames").
+#
+# Launching ProcessStartInfo with FileName = the target executable removes the
+# shell entirely — there is no command line to re-parse. Arguments are quoted
+# with the standard Windows CommandLineToArgvW rules so the child receives the
+# exact argv the caller supplied, metacharacters included. This also avoids
+# the Start-Process / Env: provider case-sensitivity crash ("已添加项。字典中的关键字")
+# that some host shells trigger with duplicate-cased proxy variables, because
+# System.Diagnostics.Process inherits the native environment block directly.
 #
 # WindowStyle=Hidden only — do NOT set CreateNoWindow. CreateNoWindow strips the
 # window station from GUI-subsystem children (Stata is one) and makes them fail
@@ -26,14 +33,47 @@
 #
 # Behaviour
 # ---------
-#   * Launches via cmd.exe /c with output redirected to temp files.
+#   * Launches the target executable directly with no shell; stdout/stderr are
+#     captured via redirected streams and read asynchronously (no pipe deadlock).
 #   * -Wait blocks until the process exits; exit code is captured.
-#   * stdout/stderr are read back into strings so callers can still surface
-#     output without showing a window.
-#   * Temp files are always removed in the finally block, even on failure.
+#   * stdout/stderr are read back into strings so callers can surface output
+#     without showing a window.
 #
 # This is the single enforcement point for the "no popup" default. Do not bypass
 # it by calling `& <exe>` directly from an executor.
+
+function Append-Backslashes {
+    param([System.Text.StringBuilder]$Builder, [int]$Count)
+    for ($n = 0; $n -lt $Count; $n++) { [void]$Builder.Append('\') }
+}
+
+function Quote-StatArg {
+    param([string]$Arg)
+    # Windows CommandLineToArgvW quoting: wrap args containing whitespace or
+    # quotes, escape backslashes before quotes and at the very end.
+    if ($Arg -notmatch '[\s"]') { return $Arg }
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.Append('"')
+    $i = 0
+    while ($i -lt $Arg.Length) {
+        $bs = 0
+        while ($i -lt $Arg.Length -and $Arg[$i] -eq '\') { $bs++; $i++ }
+        if ($i -eq $Arg.Length) {
+            Append-Backslashes -Builder $sb -Count ($bs * 2)
+            break
+        }
+        if ($Arg[$i] -eq '"') {
+            Append-Backslashes -Builder $sb -Count ($bs * 2 + 1)
+            [void]$sb.Append('"')
+        } else {
+            Append-Backslashes -Builder $sb -Count $bs
+            [void]$sb.Append($Arg[$i])
+        }
+        $i++
+    }
+    [void]$sb.Append('"')
+    return $sb.ToString()
+}
 
 function Invoke-StatExe {
     [CmdletBinding()]
@@ -46,45 +86,30 @@ function Invoke-StatExe {
         [string]$WorkingDirectory
     )
 
-    $outFile = (New-TemporaryFile).FullName
-    $errFile = (New-TemporaryFile).FullName
-
-    # Build the inner command line: quote the exe and any argument containing
-    # whitespace, then append cmd-style output redirection.
-    $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append('"').Append($FilePath).Append('"')
-    foreach ($a in $ArgumentList) {
-        [void]$sb.Append(' ')
-        if ($a -match '\s') { [void]$sb.Append('"').Append($a).Append('"') }
-        else { [void]$sb.Append($a) }
-    }
-    [void]$sb.Append(' > "').Append($outFile).Append('" 2> "').Append($errFile).Append('"')
-    $inner = $sb.ToString()
-
     try {
         $psi = New-Object System.Diagnostics.ProcessStartInfo
-        $psi.FileName = 'cmd.exe'
-        # Pass the whole inner command as a single /c argument (verified form); this
-        # keeps the > / 2> redirections intact after ProcessStartInfo passes them
-        # to cmd.exe, which performs the redirection natively.
-        $psi.Arguments = ('/c "' + $inner + '"')
-        $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
+        $psi.FileName = $FilePath
+        $quoted = @($ArgumentList | ForEach-Object { Quote-StatArg -Arg ([string]$_) })
+        $psi.Arguments = ($quoted -join ' ')
         $psi.UseShellExecute = $false
+        $psi.WindowStyle = [System.Diagnostics.ProcessWindowStyle]::Hidden
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
         if ($WorkingDirectory) { $psi.WorkingDirectory = $WorkingDirectory }
 
         $p = New-Object System.Diagnostics.Process
         $p.StartInfo = $psi
         if (-not $p.Start()) {
-            return [PSCustomObject]@{ ExitCode = -1; StdOut = ''; StdErr = 'Failed to start cmd.exe.' }
+            return [PSCustomObject]@{ ExitCode = -1; StdOut = ''; StdErr = 'Failed to start process.' }
         }
+        # Asynchronous reads avoid pipe-buffer deadlock on large output.
+        $outTask = $p.StandardOutput.ReadToEndAsync()
+        $errTask = $p.StandardError.ReadToEndAsync()
         $p.WaitForExit()
+        $stdOut = $outTask.Result
+        $stdErr = $errTask.Result
         $code = $p.ExitCode
         $p.Dispose()
-
-        $stdOut = ''
-        $stdErr = ''
-        if (Test-Path $outFile) { $stdOut = (Get-Content $outFile -Raw -ErrorAction SilentlyContinue) }
-        if (Test-Path $errFile) { $stdErr = (Get-Content $errFile -Raw -ErrorAction SilentlyContinue) }
 
         return [PSCustomObject]@{
             ExitCode = $code
@@ -94,9 +119,5 @@ function Invoke-StatExe {
     }
     catch {
         return [PSCustomObject]@{ ExitCode = -1; StdOut = ''; StdErr = $_.Exception.Message }
-    }
-    finally {
-        Remove-Item $outFile -Force -ErrorAction SilentlyContinue
-        Remove-Item $errFile -Force -ErrorAction SilentlyContinue
     }
 }

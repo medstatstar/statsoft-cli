@@ -1,5 +1,31 @@
 # Changelog
 
+## v2.8.8 (2026-12-06)
+
+Pre-publish hardening pass (ct-base §16 checklist, reference-applied). No shipped
+feature removed; all changes are security / consistency fixes.
+
+- **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
+  through `cmd.exe /c`. The old command-line assembly left a command-injection
+  surface on arguments containing cmd metacharacters (`& | ^ < > ( ) ! % "`) —
+  notably batch data filenames passed to StatTransfer. The launcher now starts the
+  target executable directly via `ProcessStartInfo` with CommandLineToArgvW-correct
+  quoting and async stdout/stderr reads; a metacharacter-bearing filename is passed
+  through byte-for-byte (verified with a live argv probe). This addresses the
+  ClawHub finding "Arbitrary command execution through unescaped StatTransfer batch
+  filenames". The audit comparator still flags `.sav` (a data-file extension, not
+  exploitable code) — manually accepted as design-inherent; the exploitable shell
+  surface itself is gone.
+- **Feature docs**: document the shared read-only SAS discovery engine
+  (`scripts/_sas_discover.py` + `scripts/wo-SAS-discover.ps1`) in SKILL.md Router
+  Paths and both READMEs' FAQ. The engine resolves SAS from explicit path, config,
+  env, registry, version-agnostic scan and PATH, without ever launching the binary.
+- **Version sync**: frontmatter version bumped to 2.8.8; duplicated
+  `metadata.version` (stale 2.8.4) removed; both README footers synced from v2.8.0.
+- **Formatting**: all core markdown normalized to LF; `.gitattributes` now forces
+  `* text=auto eol=lf` so a `core.autocrlf=true` checkout cannot reintroduce CRLF
+  (ct-base §16.1.3 F38/F46). README_zh-CN author separator corrected to `, ` (F32).
+
 ## v2.8.7 (2026-11-11)
 
 SkillHub display-name fix: the SkillHub listing showed the bilingual

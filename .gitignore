@@ -59,3 +59,6 @@ scripts/tests/
 # ── 运行遗留与配置备份（2026-10-14 §16.8 复查补齐）──
 config.json.bak.*
 *.log
+
+# ── 本地自动改进探针资产（非发布资产，2026-12-06）──
+references/auto_improve_*.md

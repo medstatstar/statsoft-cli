@@ -7,7 +7,7 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 
-source "$ROOT_DIR/_platform-detect.sh"
+source "$SCRIPT_DIR/_platform-detect.sh"
 
 # Prevent MSYS/Git-Bash from converting single-letter slash flags (e.g. /b, /e)
 # into Windows drive letters (B:/, E:/) on Windows — that breakage makes Stata/SAS
@@ -33,89 +33,65 @@ SAS_CMD=""
 SAS_VERSION=""
 
 detect_sas() {
-    local search_paths=()
+    # Shared discovery engine: config > env > registry > version-agnostic
+    # drive scan > PATH. Supports any SAS version and install layout.
+    local py=""
+    for candidate in python3 python; do
+        if command -v "$candidate" >/dev/null 2>&1; then py="$candidate"; break; fi
+    done
+    # Anaconda default on the primary workstation (SOUL.md Python policy).
+    if [[ -z "$py" && -x "C:/Tools/Anaconda3/python.exe" ]]; then
+        py="C:/Tools/Anaconda3/python.exe"
+    fi
 
-    case "$WB_OS" in
-        windows)
-            search_paths=(
-                "C:/Program Files/SASFoundation/9.4"
-                "C:/Program Files/SASFoundation/9.3"
-                "C:/Program Files/SASFoundation/9.2"
-                "C:/Program Files (x86)/SASFoundation/9.4"
-                "D:/SASFoundation/9.4"
-            )
-            ;;
-        mac)
-            search_paths=(
-                "/Applications/SASFoundation/9.4"
-            )
-            ;;
-        linux)
-            search_paths=(
-                "/opt/SASFoundation/9.4"
-                "/usr/local/SASFoundation/9.4"
-            )
-            ;;
-    esac
+    local engine="$SCRIPT_DIR/_sas_discover.py"
+    local cfg="$ROOT_DIR/../config.json"
+    [[ -f "$cfg" ]] || cfg="$ROOT_DIR/config.json"
 
-    for dir in "${search_paths[@]}"; do
-        local sas_names=("sas.exe" "sas" "sas_en" "sas_zh")
-        for sas_name in "${sas_names[@]}"; do
-            if [[ -x "$dir/$sas_name" ]]; then
-                SAS_CMD="$dir/$sas_name"
-                SAS_VERSION="${dir##*SASFoundation/}"
-                SAS_VERSION="${SAS_VERSION%%/*}"
+    if [[ -n "$py" && -f "$engine" ]]; then
+        local line
+        line=$("$py" "$engine" --config "$cfg" --format tsv 2>/dev/null)
+        if [[ -n "$line" ]]; then
+            IFS=$'\t' read -r SAS_CMD SAS_VERSION SAS_SOURCE <<< "$line"
+            if [[ -n "$SAS_CMD" && -x "$SAS_CMD" ]]; then
                 if statsoft_reveal; then
-                    log_success "$(LANG_ZH "检测到 SAS $SAS_VERSION: $SAS_CMD" "Detected SAS $SAS_VERSION: $SAS_CMD")"
+                    log_success "$(LANG_ZH "检测到 SAS $SAS_VERSION: $SAS_CMD (来源: $SAS_SOURCE)" "Detected SAS $SAS_VERSION: $SAS_CMD (source: $SAS_SOURCE)")"
                 else
                     echo "$(LANG_ZH "检测到软件（路径/版本已隐藏；设置 STATSOFT_REVEAL=1 可显示）" "Software detected (paths/versions hidden; set STATSOFT_REVEAL=1 to reveal).")"
                 fi
                 return 0
             fi
-        done
-    done
-
-    # Windows: try registry
-    if [[ "$WB_OS" == "windows" ]]; then
-        local reg_bases=(
-            "HKLM\\SOFTWARE\\SAS Institute Inc."
-            "HKLM\\SOFTWARE\\Wow6432Node\\SAS Institute Inc."
-        )
-        for reg_base in "${reg_bases[@]}"; do
-            local reg_output
-            reg_output=$(reg query "$reg_base" /s 2>/dev/null | grep -i "InstallLocation" | head -1)
-            if [[ -n "$reg_output" ]]; then
-                local install_dir
-                install_dir=$(echo "$reg_output" | awk -F'REG_SZ' '{print $2}' | xargs)
-                if [[ -n "$install_dir" && -d "$install_dir" ]]; then
-                    local exe="$install_dir/sas.exe"
-                    if [[ -x "$exe" ]]; then
-                        SAS_CMD="$exe"
-                        SAS_VERSION="${install_dir##*SASFoundation/}"
-                        SAS_VERSION="${SAS_VERSION%%/*}"
-                        if statsoft_reveal; then
-                            log_success "$(LANG_ZH "从注册表检测到 SAS: $SAS_CMD" "Detected SAS via registry: $SAS_CMD")"
-                        else
-                            echo "$(LANG_ZH "检测到软件（路径/版本已隐藏；设置 STATSOFT_REVEAL=1 可显示）" "Software detected (paths/versions hidden; set STATSOFT_REVEAL=1 to reveal).")"
-                        fi
-                        return 0
-                    fi
-                fi
-            fi
-        done
+        fi
     fi
 
-    # Try command -v as fallback
+    # Fallback if Python engine unavailable: PATH + known version dirs via glob.
     if command -v sas &>/dev/null; then
         SAS_CMD="$(command -v sas)"
-        if statsoft_reveal; then
-            log_success "$(LANG_ZH "在 PATH 中检测到 SAS: $SAS_CMD" "Detected SAS in PATH: $SAS_CMD")"
-        else
-            echo "$(LANG_ZH "检测到软件（路径/版本已隐藏；设置 STATSOFT_REVEAL=1 可显示）" "Software detected (paths/versions hidden; set STATSOFT_REVEAL=1 to reveal).")"
-        fi
+        SAS_VERSION="unknown"
+        SAS_SOURCE="path"
         return 0
     fi
-
+    local scan_dirs=()
+    case "$WB_OS" in
+        windows)
+            for drive in c d e f; do
+                scan_dirs+=("/$drive/SASHome/SASFoundation"/* "/$drive/Program Files/SASFoundation"/*)
+            done
+            ;;
+        mac) scan_dirs+=("/Applications/SASFoundation"/*) ;;
+        linux) scan_dirs+=("/opt/SASFoundation"/* "/usr/local/SASFoundation"/*) ;;
+    esac
+    for dir in "${scan_dirs[@]}"; do
+        [[ -d "$dir" ]] || continue
+        for sas_name in sas.exe sas sas_en sas_zh; do
+            if [[ -x "$dir/$sas_name" ]]; then
+                SAS_CMD="$dir/$sas_name"
+                SAS_VERSION="${dir##*/}"
+                SAS_SOURCE="scan-fallback"
+                return 0
+            fi
+        done
+    done
     return 1
 }
 statsoft_reveal() { [ "${STATSOFT_REVEAL:-0}" = "1" ]; }

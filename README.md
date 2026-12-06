@@ -109,6 +109,9 @@ A: Yes. Output language follows your OS locale by default; you can force-switch 
 **Q: Do I need network access?**
 A: Offline by default. Network is used only to install local dependencies (R packages / software) and only with your explicit confirmation.
 
+**Q: I have several SAS versions installed — will it find the right one?**
+A: Yes. SAS detection is read-only and checks your explicit path, saved config, environment variables, the Windows registry, common install folders, and `PATH` (in that order). It reports every version it finds and recommends the best one; it never launches SAS just to detect it.
+
 ---
 
 ## 4. Safety & Disclaimer
@@ -126,6 +129,6 @@ CLI commands, the full platform-support matrix, project structure, activation bo
 
 ---
 
-**Version**: v2.8.0 | **License**: MIT | **Authors**: medstatstar, phoe-zip
+**Version**: v2.8.8 | **License**: MIT | **Authors**: medstatstar, phoe-zip
 
 For feature requests, bug reports, or other feedback, please contact the author directly at medstatstar@gmail.com (Wintone Zhang / 张文彤).
