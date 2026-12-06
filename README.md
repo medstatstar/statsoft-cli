@@ -35,24 +35,25 @@ Below are real conversational examples ordered from simple to advanced, each tag
 
 ### Example 2 · Set up R (low)
 **You say:**
-> My R installation is at `D:\统计软件\R` — please check it for me
+> My R installation is at `D:\统计软件\R` — please set it up for me
 
 **Assistant replies (sketch):**
-> Got your path. Let me verify that location: yes, it's a working R installation, and its command-line executable is there.
-> This is detection only — say "save the config" to record it.
+> Got your path. I verified it: yes, it's a working R installation, and its command-line executable is there.
+> I'll back up the current config first, then record this R installation — saved, setup complete.
+> From now on you can just say "run my script with R".
 
-**📌 Trigger the real action:** say "save the config" to persist; afterwards you can say "run my script with R" (execution asks for confirmation again).
+**📌 Trigger the real action:** the config write is backed up and confirmed with you before it happens; once confirmed, setup is complete. Running a script afterwards still asks for confirmation again.
 
 ### Example 3 · Set up SPSS (low)
 **You say:**
-> I can't remember where SPSS is installed — scan my machine for it
+> I can't remember where SPSS is installed — scan my machine and set it up for me
 
 **Assistant replies (sketch):**
 > Scanning your machine… Found SPSS Statistics and located its executable.
-> By default I report only "installed / not" to protect your privacy; I can expand to show the exact path and version if you want.
-> This is detection only — I did not change the config. To save this, say "save the config".
+> I'll back up the current config first, then record the SPSS installation I found — saved, setup complete.
+> From now on you can just say "run my syntax with SPSS".
 
-**📌 Note:** you gave no path and no specific version, but named "SPSS + scan", so the assistant runs a read-only scan directly without a routing menu. SPSS is Windows-only; on a non-Windows system it is hidden automatically.
+**📌 Note:** you gave no path and no specific version, but named "SPSS + scan and set up", so the assistant acts directly without a routing menu; the config write is backed up and confirmed with you first. SPSS is Windows-only; on a non-Windows system it is hidden automatically.
 
 ### Example 4 · Set up Minitab (low · GUI-only)
 **You say:**

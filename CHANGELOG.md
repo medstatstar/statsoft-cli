@@ -16,15 +16,17 @@ feature removed; all changes are security / consistency fixes.
   F42 stays clean: spec_lint ERROR 0. (The former data-conversion and Vague
   grill-me examples were removed at the user's request; SKILL.md gate-0 references
   were updated accordingly.)
-- **README examples 2 & 3 reworded (user request)**: Example 2 ("Set up R") now
+- **README examples 2 & 3 reworded (user request)**: Example 2 ("Set up R")
   starts from a user-supplied install path ("My R installation is at
-  `D:\统计软件\R` — please check it for me") and the reply verifies that path
-  rather than scanning the disk; Example 3 ("Set up SPSS") now starts from a
-  forgotten path ("I can't remember where SPSS is installed — scan my machine
-  for it") and the reply performs a read-only scan with privacy-preserving
-  reporting. Both READMEs updated sentence-for-sentence (Chinese is the source
-  of truth). Illustrative examples only — no behavior change. spec_lint
-  ERROR 0 / WARN 1, self-check 58/58.
+  `D:\统计软件\R` — please set it up for me") and Example 3 ("Set up SPSS")
+  from a forgotten path ("I can't remember where SPSS is installed — scan my
+  machine and set it up for me"). In both, the assistant now completes the
+  setup — back up the current config, record the found installation, confirm
+  "setup complete" — rather than stopping at detection-only. The backup +
+  confirmation gate before the config write is preserved (README FAQ). Both
+  READMEs updated sentence-for-sentence (Chinese is the source of truth).
+  Illustrative examples only — no behavior change. spec_lint ERROR 0 / WARN 1,
+  self-check 58/58.
 
 - **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
   through `cmd.exe /c`. The old command-line assembly left a command-injection
