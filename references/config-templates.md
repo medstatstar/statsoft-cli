@@ -111,7 +111,7 @@
 - **Rscript Path**: `[RSCRIPT_EXE_PATH]`
 - **Batch Command Format**:
   ```bash
-  Rscript --vanilla "script.R"
+  Rscript --vanilla "<R_SCRIPT_PATH>"
   ```
 ```
 
@@ -223,7 +223,7 @@ no script edits required.
   3. Use data.table/arrow for large memory data
 
 📋 Invocation:
-  "[Rpath]\Rscript.exe" --vanilla "script.R"
+  "[Rpath]\Rscript.exe" --vanilla "<R_SCRIPT_PATH>"
 ```
 
 ### SAS
@@ -265,7 +265,7 @@ no script edits required.
 
 | Software | Windows Command |
 |----------|-----------------|
-| R | `statsoft-r run script.R` |
+| R | `statsoft-r run <R_SCRIPT_PATH>` |
 | SAS | `statsoft-sas run program.sas` |
 | SPSS | `statsoft-spss run syntax.sps` |
 | SPSS (batch) | `statsoft-spss run-batch s1.sps s2.sps s3.sps` |
