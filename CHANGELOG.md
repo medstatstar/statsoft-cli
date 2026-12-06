@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.9.0 (2026-12-06)
+
+Version bump following the full pre-release audit; no new features. All v2.8.8
+hardening work (security fix, SAS discovery docs, README case set, summary
+update, triggers compaction/reordering) is retained below.
+
+- **Version sync**: frontmatter `version` → 2.9.0; both README footers → v2.9.0;
+  no stale 2.8.x references outside CHANGELOG.
+- **Full audit (pre-bump)**: all Python files compile (py_compile, 0 failures);
+  all shell scripts pass `bash -n` (0 failures); self-check 58/58; spec_lint
+  ERROR 0 / WARN 1 (F26 soft cap) / INFO 1 (F24); YAML frontmatter parses
+  (13 keys / 9 triggers); both READMEs align (13 headings / 7 examples / 161
+  lines); secret scan P0 = 0 (45 WARN are truncated script filenames, known
+  false positives).
+- **Known limitation**: PowerShell 5.1 tool was unavailable this session
+  (CLIXML sandbox error) and shell-to-PowerShell invocation is blocked by
+  policy, so the 30 `.ps1` files were checked by brace-balance only (0
+  mismatches), not full syntax parsing. No defect found; flag for a later
+  environment with a working PowerShell parser.
+
 ## v2.8.8 (2026-12-06)
 
 Pre-publish hardening pass (ct-base §16 checklist, reference-applied). No shipped

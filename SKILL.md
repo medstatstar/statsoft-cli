@@ -4,7 +4,7 @@ slug: statsoft-cli
 invocable: true
 displayName: Statsoft-CLI / 统计软件接入助手
 cn_name: 统计软件接入助手
-version: "2.8.8"
+version: "2.9.0"
 summary: "跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
 license: MIT
 description: "Cross-platform statistical software CLI integration for AI Agent; 34+ packages (R/Stata/SAS/SPSS/Python/Bayesian/ML, etc.). Core value: bringing every statistical software tool into the AI Agent's automatic invocation scope, activating historical code assets, and plugging them directly into AI workflow automation. / 跨平台统计软件 CLI 集成，面向 AI Agent；覆盖 34+ 款软件（R/Stata/SAS/SPSS/Python/贝叶斯/ML等）。核心价值：让所有统计软件都可进入AI Agent的自动调用范畴，激活历史代码资产，直接用于 AI 工作流自动化。"
