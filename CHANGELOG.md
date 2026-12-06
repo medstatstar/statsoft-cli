@@ -6,15 +6,16 @@ Pre-publish hardening pass (ct-base §16 checklist, reference-applied). No shipp
 feature removed; all changes are security / consistency fixes.
 
 - **README case set expansion**: both READMEs' Section 1 conversation examples
-  rebuilt to 9 user-view cases ordered by difficulty (low / medium / high), Chinese
+  rebuilt to 7 user-view cases ordered by difficulty (low / medium / high), Chinese
   as the single source of truth and English translated sentence-for-sentence
   (ct-base §13.21 / §16.6): ① scan the disk & auto-configure (medium); ②–④ set up
-  R, SPSS, Minitab (low; Minitab makes the GUI-only boundary explicit); ⑤ syntax
-  run / data conversion (medium); ⑥ multi-software workflow (medium-high); ⑦ reuse
-  historical code assets (high); ⑧–⑨ Complex routing menu / Vague grill-me
-  (renumbered). Scenario index gained a "scan & auto-configure" row. Examples stay
+  R, SPSS, Minitab (low; Minitab makes the GUI-only boundary explicit); ⑤ multi-
+  software workflow (medium-high); ⑥ reuse historical code assets (high); ⑦ Complex
+  routing menu. Scenario index gained a "scan & auto-configure" row. Examples stay
   user-language only (no CLI flags / script filenames / version numbers) so README
-  F42 stays clean: spec_lint ERROR 0.
+  F42 stays clean: spec_lint ERROR 0. (The former data-conversion and Vague
+  grill-me examples were removed at the user's request; SKILL.md gate-0 references
+  were updated accordingly.)
 
 - **Security (high)**: `scripts/invoke_hidden.ps1` no longer routes child processes
   through `cmd.exe /c`. The old command-line assembly left a command-injection

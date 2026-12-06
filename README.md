@@ -16,7 +16,7 @@
 
 statsoft-cli is a **conversational skill**: you simply name the tool and the action in natural language — no commands to memorize. As a WorkBuddy skill it **auto-loads with no extra installation**.
 
-> **Quick start:** just name a tool and an action — *"scan what statistics software I have"*, *"set up R for me"*, *"convert data.sav to data.dta"* — and the assistant detects, configures, and (with your OK) runs it. **It will not push you into a long menu:** a clear request acts immediately; a routing menu only appears when you're undecided (see Examples 8–9).
+> **Quick start:** just name a tool and an action — *"scan what statistics software I have"*, *"set up R for me"*, *"connect SPSS 26"* — and the assistant detects, configures, and (with your OK) runs it. **It will not push you into a long menu:** a clear request acts immediately; a routing menu only appears when you're undecided (see Example 7).
 
 Below are real conversational examples ordered from simple to advanced, each tagged by difficulty (low / medium / high). Each shows **"You say"** and a sketch of **"The assistant replies"**, plus how to actually trigger the real action.
 
@@ -29,7 +29,7 @@ Below are real conversational examples ordered from simple to advanced, each tag
 > By default I report only "installed / not" to protect your privacy; I can expand to show each install path and version if you want.
 > This is detection only — I have not written any config. To save these 4 tools, say "save the config".
 
-**📌 No menu forced (simple path):** you already named the action ("scan + auto-configure"), so the assistant **acts directly** without a routing menu. It only asks when you are undecided on the method (see Example 8).
+**📌 No menu forced (simple path):** you already named the action ("scan + auto-configure"), so the assistant **acts directly** without a routing menu. It only asks when you are undecided on the method (see Example 7).
 
 **📌 Trigger the real action:** scanning is read-only and changes nothing; say **"save the config"** / **"yes, write it"** to persist (with an automatic backup first).
 
@@ -64,14 +64,7 @@ Below are real conversational examples ordered from simple to advanced, each tag
 
 **📌 Note:** GUI-only software (AMOS, GraphPad, JASP, jamovi, Minitab) gets **detection + a manual launch guide** only, never a fake headless execution.
 
-### Example 5 · Run a syntax / convert data (medium)
-**You say:**
-> Convert data.sav to data.dta
-
-**Assistant replies (sketch):**
-> I'll use Stat/Transfer for that. Here is the planned command (dry-run shown). Confirm and I'll run it.
-
-### Example 6 · Multi-software workflow (medium-high)
+### Example 5 · Multi-software workflow (medium-high)
 **You say:**
 > In one session, use R for modeling and SPSS for descriptive stats
 
@@ -79,7 +72,7 @@ Below are real conversational examples ordered from simple to advanced, each tag
 > Confirmed your R and SPSS are both available. I'll run SPSS descriptives first, then R modeling in the same session, asking for your confirmation before each execution.
 > (The assistant orders the steps by dependency and shows a dry-run before each one.)
 
-### Example 7 · Reuse historical code assets (high)
+### Example 6 · Reuse historical code assets (high)
 **You say:**
 > I have a batch of old SPSS syntax and SAS macros I want to bring into my current AI workflow
 
@@ -88,7 +81,7 @@ Below are real conversational examples ordered from simple to advanced, each tag
 > I'll trial-run a sample with the matching engine to confirm arguments and output paths, then wire it into the workflow.
 > (The assistant confirms each item and gives an executable batch plan — detection throughout, actual execution needs your OK.)
 
-### Example 8 · Not sure what's installed (Complex menu)
+### Example 7 · Not sure what's installed (Complex menu)
 **You say:**
 > Set up my statistics tools, but I'm not sure which are installed or which versions I have
 
@@ -103,20 +96,6 @@ Below are real conversational examples ordered from simple to advanced, each tag
 > Pick ①(a)/(b), or ② to hear the explanation.
 
 **📌 Note:** When you name the goal but are undecided on *method* (scan vs manual paths), the assistant **pops a routing menu** to confirm step by step — instead of deciding for you or dumping a huge list.
-
-### Example 9 · Vague request (grill-me)
-**You say:**
-> I want to use statistical software but don't really know where to start
-
-**Assistant replies (sketch):**
-> Sure — a few quick questions will pin it down:
-> 1. Which tool(s) do you actually have installed (R / SPSS / Stata / SAS / other)?
-> 2. What do you want to do — run old scripts, convert data, or build a new analysis?
-> 3. Do you need it headless (command line) or is a GUI fine?
->
-> (After you answer, the assistant keeps probing until the right tool is locked, then configures it.)
-
-**📌 Note:** When you say "not sure", the assistant uses **branch-by-branch probing** instead of dumping the 34-tool list or picking for you.
 
 > 💡 **Language:** On a Chinese-locale system the assistant replies in Chinese; otherwise English. You can force-switch anytime (e.g. "用中文回复" / "switch to English").
 
